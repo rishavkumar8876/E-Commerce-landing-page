@@ -19,13 +19,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`
+          ${geistSans.variable} 
+          ${geistMono.variable}
+          bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),
+              linear-gradient(to_bottom,#8080800a_1px,transparent_1px)]
+          bg-[size:24px_24px]
+          bg-gradient-to-br 
+          from-blue-50 via-white to-purple-50
+          dark:from-slate-900 dark:via-slate-800 dark:to-slate-900
+          min-h-screen
+        `}
       >
         {children}
       </body>
